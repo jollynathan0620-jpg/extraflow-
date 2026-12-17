@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ExtraFlow Terrain</title>
+<meta name="theme-color" content="#0b1324">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=7">
+<style>
+  body { background: #0b1324; min-height: 100vh; }
+  .t-wrap { max-width: 520px; margin: 0 auto; min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+  .t-head { background: #0b1324; color: #fff; padding: 18px 20px 26px; }
+  .t-head small { color: #94a3b8; }
+  .t-body { padding: 20px; margin-top: -14px; border-radius: 20px 20px 0 0; background: var(--bg); flex: 1; }
+  .t-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  .t-mic-zone { text-align: center; padding: 10px 0 4px; }
+  .t-mic-zone p { margin: 14px 0 0; font-weight: 600; }
+  .big-input { font-size: 1.05rem; }
+  .photo-btn { display: flex; align-items: center; justify-content: center; gap: 10px; border: 2px dashed #cbd5e1; border-radius: 14px; padding: 16px; cursor: pointer; font-weight: 600; color: var(--ink-2); background: #fafbfc; }
+  .photo-btn input { display: none; }
+  .done { text-align: center; padding: 40px 10px; }
+  .done .ok { width: 90px; height: 90px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 2.8rem; display: grid; place-items: center; margin: 0 auto 18px; box-shadow: 0 0 0 12px var(--brand-50); }
+  .recent { font-size: .86rem; }
+  .recent div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+</style>
+</head>
+<body>
+<div class="t-wrap">
+  <div class="t-head"><div class="row between"><span class="logo" style="color:#fff"><span class="logo-mark">✓</span><span id="co">ExtraFlow</span></span><small id="who"></small></div></div>
+  <div class="t-body" id="app"><div class="center" style="padding:60px"><span class="spinner dark"></span></div></div>
+</div>
+<script type="module" src="/js/terrain.js?v=7"></script>
+</body>
+</html>

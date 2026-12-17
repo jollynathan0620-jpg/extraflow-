@@ -1,0 +1,15 @@
+{
+  "name": "extraflow",
+  "version": "1.0.0",
+  "description": "ExtraFlow - Chaque extra demandé = un extra signé et payé. Avenants express par SMS (vocal IA, OTP, signature, acompte).",
+  "type": "module",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --use-system-ca --disable-warning=ExperimentalWarning server.js",
+    "test": "node --use-system-ca --disable-warning=ExperimentalWarning test/e2e.js",
+    "build:surge": "node scripts/build-surge.mjs"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

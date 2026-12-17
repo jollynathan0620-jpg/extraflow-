@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExtraFlow — Fini les extras offerts et les soirées devis</title>
+<meta name="description" content="Quand un client demande un ajout à l’oral, dictez-le en 8 secondes. Il le valide par SMS et signe depuis son téléphone en 20 secondes. Zéro paperasse le soir, zéro malaise, zéro conflit.">
+<meta name="theme-color" content="#0b1324">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=7">
+<link rel="stylesheet" href="/landing.css?v=7">
+</head>
+<body class="landing">
+
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="/" class="logo"><span class="logo-mark">✓</span>ExtraFlow</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#demo-live">Démo directe</a>
+      <a href="#avantages">Vos avantages</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#securite">Sécurité</a>
+      <a href="#tarifs">Tarifs</a>
+    </nav>
+    <div class="row nav-cta">
+      <a href="/app" class="btn btn-ghost btn-sm">Connexion</a>
+      <a href="#demo-live" class="btn btn-primary btn-sm">Essayer en direct</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO : clair, hiérarchie forte, promesse humaine + accès démo immédiat -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container hero-center">
+    <span class="pill hero-pill" id="heroPill"><span class="dot-live"></span> Pour artisans, PME du bâtiment, agences, garages et prestataires</span>
+    <h1 id="heroTitle">Fini les extras offerts.<br><span class="hl">Fini les soirées devis.</span></h1>
+    <p class="lead" id="heroLead">« Tant que vous y êtes, vous pouvez rajouter ça ? » Dictez la demande en <b>8&nbsp;secondes</b>. Votre client la valide par SMS et signe depuis son téléphone — <b>zéro papier le soir, zéro malaise, zéro conflit en fin de chantier.</b></p>
+
+    <div class="hero-wins">
+      <span class="win-pill"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Soirées libérées</span>
+      <span class="win-pill"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> Relation client sereine</span>
+      <span class="win-pill"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Prix & délais prouvés</span>
+      <span class="win-pill"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> Image ultra-pro</span>
+    </div>
+
+    <div class="row hero-btns">
+      <a href="#demo-live" class="btn btn-primary btn-lg">▶&nbsp; Tester en direct ci-dessous</a>
+      <button class="btn btn-dark btn-lg" data-demo type="button">Ouvrir la démo complète</button>
+    </div>
+    <p class="hero-proof"><span>✓ 5 avenants signés offerts</span><span>✓ Sans carte bancaire</span><span>✓ Votre client n’a rien à installer</span><a href="#tarifs" style="color:var(--brand-700);text-decoration:underline">Dès 63 € HT/mois · voir les tarifs</a></p>
+  </div>
+</section>
+
+<!-- 2. DÉMO LIVE INTERACTIVE — immédiatement jouable dès le haut du site -->
+<section class="demo-sec" id="demo-live">
+  <div class="container">
+    <div class="demo-box">
+      <div class="demo-head">
+        <span class="eyebrow-pill dark">Démo interactive · sans inscription</span>
+        <h2>Testez-le maintenant, <span class="hl-light">en 20 secondes.</span></h2>
+        <p class="demo-sub">Jouez les deux rôles : dictez ou choisissez un extra à gauche, puis ouvrez le SMS et signez sur le téléphone de votre client à droite.</p>
+      </div>
+
+      <div class="demo-grid">
+        <!-- Côté Pro -->
+        <div class="demo-pro">
+          <div class="demo-pane-lbl"><span class="step-badge">1</span> Côté pro · sur le chantier ou au bureau</div>
+          <p class="small" style="color:#cbd5e1;margin-bottom:14px">Choisissez un métier pour pré-remplir, ou <b>parlez directement dans votre micro</b> :</p>
+
+          <div class="demo-scenarios" id="demoScenarios">
+            <button class="sc on" type="button" data-k="electricien" data-vat="10" data-text="Ajout de 3 prises dans la cuisine et 4 mètres de saignée, plus 1 jour de délai" data-sender="Élec'Pro Lyon" data-client="Mme Claire Martin">Électricité</button>
+            <button class="sc" type="button" data-k="btp" data-vat="10" data-text="Montage mur en parpaings 6 m² et 3 ampoules LED, plus 2 jours de délai" data-sender="Maçonnerie Moreau" data-client="M. Julien Moreau">Maçonnerie</button>
+            <button class="sc" type="button" data-k="reno" data-vat="10" data-text="Pose de 6 spots LED dans le salon et peinture plafond 18 m², plus 2 jours de délai" data-sender="Rénov'Pro" data-client="M. Julien Moreau">Rénovation</button>
+            <button class="sc" type="button" data-k="agence" data-vat="20" data-text="2 pages web supplémentaires et traduction page d'accueil, plus 4 jours de délai" data-sender="Studio Nord" data-client="Maison Belair">Agence web</button>
+            <button class="sc" type="button" data-k="garage" data-vat="20" data-text="Remplacement disques-plaquettes arrière, 1 heure de main d'œuvre" data-sender="Garage Central" data-client="Mme Sonia Petit">Garage / SAV</button>
+            <button class="sc" type="button" data-k="event" data-vat="20" data-text="15 couverts supplémentaires et 1 heure de DJ supplémentaire" data-sender="Atelier Saveurs" data-client="Mariage Lefèvre">Traiteur / Event</button>
+          </div>
+
+          <div class="demo-co-row">
+            <label for="dCompany" class="tiny" style="color:#94a3b8;font-weight:700;white-space:nowrap">Votre entreprise :</label>
+            <input class="input demo-co-in" id="dCompany" maxlength="40" placeholder="Ex : Martin Élec (personnalise le devis)">
+          </div>
+
+          <div class="demo-opts-row">
+            <div class="demo-seg" id="dDocType" role="group" aria-label="Type de document">
+              <button type="button" data-dt="devis" class="on">Devis</button>
+              <button type="button" data-dt="avenant">Avenant</button>
+            </div>
+            <div class="demo-vat-row" id="dVat" role="group" aria-label="Taux de TVA">
+              <span class="tiny" style="color:#94a3b8;font-weight:700">TVA :</span>
+              <button type="button" data-v="5.5">5,5 %</button>
+              <button type="button" data-v="10" class="on" title="Rénovation logement > 2 ans (art. 279-0 bis CGI)">10 %</button>
+              <button type="button" data-v="20" title="Neuf, pro/B2B, garage, agence">20 %</button>
+              <button type="button" data-v="0" title="Franchise en base (art. 293 B CGI)">0 %</button>
+            </div>
+          </div>
+
+          <div class="demo-dict">
+            <button class="mic sm" id="dMic" type="button" aria-label="Dicter au micro" title="Appuyer pour dicter">
+              <svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <div style="flex:1;min-width:0">
+              <textarea class="input demo-ta" id="dText" rows="3">Ajout de 3 prises dans la cuisine et 4 mètres de saignée, plus 1 jour de délai</textarea>
+              <div class="row between" style="margin-top:6px;gap:8px;align-items:center">
+                <div class="demo-mic-hint" id="dMicHint" style="margin:0;flex:1">Appuyez sur le micro et parlez, ou modifiez le texte librement.</div>
+                <button type="button" class="demo-restart-btn" id="dRestart" title="Effacer et recommencer la dictée">↺ Recommencer</button>
+              </div>
+            </div>
+          </div>
+          <div id="dMicErr" class="alert alert-amber small hidden" style="margin-top:10px"></div>
+
+          <div id="dPrices" class="demo-prices hidden"></div>
+          <div class="demo-price-note">
+            <span class="tiny" style="color:#94a3b8">ExtraFlow n’invente jamais vos prix fournisseurs (vous dictez « 3 ampoules à 14 € » ou utilisez <b>votre</b> grille).</span>
+            <button type="button" class="link-btn tiny" id="dTogglePrices" style="color:#6ee7b7;white-space:nowrap">Ajuster les prix ▾</button>
+          </div>
+
+          <label class="demo-toggle">
+            <input type="checkbox" id="dTwoStep" checked>
+            <span><b>Mode 2 temps activé :</b> votre salarié n’a pas à parler prix — le SMS part de la part du « Service facturation ».</span>
+          </label>
+
+          <div class="demo-cta-row">
+            <button class="btn btn-primary btn-lg" id="dSend" type="button" style="flex:1">
+              <svg class="ico-svg" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Générer &amp; envoyer →
+            </button>
+            <button class="btn demo-pdf-btn btn-lg" id="dPreview" type="button" title="Ouvrir le devis complet rédigé au format A4">Voir le devis A4</button>
+          </div>
+
+          <div class="demo-pro-foot">
+            <span class="tiny" id="dEngine">Moteur IA prêt · aucun vrai SMS envoyé</span>
+            <div class="row" style="gap:14px">
+              <a href="#tarifs" class="small" style="color:#cbd5e1;font-weight:600">Voir les tarifs →</a>
+              <button class="link-btn small" style="color:#6ee7b7" data-demo type="button">Ouvrir le tableau de bord →</button>
+            </div>
+          </div>
+          <p class="tiny" style="color:#64748b;margin:8px 0 0">Transcription &amp; pré-remplissage assistés par IA (AI Act art. 50) — vous relisez toujours avant envoi.</p>
+        </div>
+
+        <!-- Côté Client (vrai téléphone interactif) -->
+        <div class="demo-phone-col">
+          <div class="demo-pane-lbl" style="justify-content:center"><span class="step-badge">2</span> Côté client · 0 appli, 0 mot de passe</div>
+          <div class="phone live-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen" id="dPhone">
+              <!-- Écran 0 : SMS -->
+              <div class="dp-view on" data-v="sms">
+                <div class="ph-sms-head" id="dpHead">Messages · Élec'Pro Lyon</div>
+                <button class="ph-bubble ph-bubble-btn" id="dpOpenSms" type="button">
+                  <span id="dpSmsBody"><b>Élec'Pro Lyon – Service facturation :</b> devis « Fourniture et pose de prise électrique encastrée (+1) » (<b>368,50 € TTC</b>).<br><br>Consultez et validez en 20 s :<br><span class="ph-link">extraflow.fr/s/demo →</span></span>
+                </button>
+                <div class="ph-time">À l’instant · <b>Cliquez sur le SMS pour l’ouvrir</b></div>
+              </div>
+
+              <!-- Écran 1 : Fiche avenant -->
+              <div class="dp-view" data-v="doc">
+                <div class="dp-scroll">
+                  <div class="ph-brand" id="dpBrand">Élec'Pro Lyon</div>
+                  <div class="ph-title" id="dpTitle">Ajout de 3 prises dans la cuisine</div>
+                  <div class="ph-photo">
+                    <svg viewBox="0 0 240 82" fill="none" aria-hidden="true">
+                      <rect width="240" height="82" fill="#0f172a"/>
+                      <rect x="24" y="14" width="192" height="44" rx="4" fill="#1e293b" stroke="#334155"/>
+                      <circle cx="72" cy="36" r="8" fill="#0f766e" stroke="#34d399" stroke-width="2"/>
+                      <circle cx="120" cy="36" r="8" fill="#0f766e" stroke="#34d399" stroke-width="2"/>
+                      <circle cx="168" cy="36" r="8" fill="#0f766e" stroke="#34d399" stroke-width="2"/>
+                      <path d="M80 36H112M128 36H160" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 3"/>
+                      <text x="120" y="73" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="Inter,sans-serif" font-weight="600">PHOTO CHANTIER DATÉE & JOINTE</text>
+                    </svg>
+                  </div>
+                  <div id="dpLines"></div>
+                  <div class="ph-line tiny muted" id="dpVat"><span>HT + TVA 10 %</span><span>335,00 € + 33,50 €</span></div>
+                  <div class="ph-total"><span>Total TTC</span><b id="dpTotal">368,50 €</b></div>
+                  <div class="dp-delay" id="dpDelay">⏱ Impact délai : <b>+1 jour validé</b></div>
+                  <button class="btn btn-primary btn-block" id="dpToSign" type="button" style="margin-top:10px">Valider et signer →</button>
+                  <button class="btn btn-ghost btn-sm btn-block" id="dpPdf" type="button" style="margin-top:6px">Voir le devis complet A4</button>
+                </div>
+              </div>
+
+              <!-- Écran 2 : OTP + vraie signature -->
+              <div class="dp-view" data-v="sign">
+                <div class="dp-scroll">
+                  <div class="ph-brand">Sécurité SMS</div>
+                  <div class="ph-title">Code reçu : <span class="kbd">482916</span></div>
+                  <div class="ph-otp"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>6</i></div>
+                  <div class="tiny muted" style="margin-bottom:6px;font-weight:600">Signez ici avec la souris ou le doigt :</div>
+                  <canvas class="dp-pad" id="dpPad" aria-label="Zone de signature de démonstration"></canvas>
+                  <div class="row between" style="margin:4px 0 10px">
+                    <span class="tiny muted">Clause délai 14 j incluse</span>
+                    <button class="link-btn tiny" id="dpClear" type="button">Effacer</button>
+                  </div>
+                  <button class="btn btn-primary btn-block" id="dpConfirm" type="button">✓ Signer et confirmer</button>
+                </div>
+              </div>
+
+              <!-- Écran 3 : Confirmé -->
+              <div class="dp-view" data-v="done">
+                <div class="ph-check">✓</div>
+                <div class="ph-title center">Signé & protégé !</div>
+                <p class="tiny muted center" id="dpDoneMeta">402,00 € · +1 jour de délai validé<br>Certificat SHA-256 généré</p>
+                <div class="ph-pay" id="dpPay">Apple Pay / CB · 402,00 €</div>
+                <button class="btn btn-ghost btn-sm btn-block" id="dpReplay" type="button" style="margin-top:8px">↺ Tester un autre extra</button>
+              </div>
+            </div>
+          </div>
+          <div class="ph-dots dark" id="dpDots" aria-label="Étapes de la démo">
+            <button class="on" data-go="sms" type="button">1. SMS</button>
+            <button data-go="doc" type="button">2. Fiche</button>
+            <button data-go="sign" type="button">3. Signer</button>
+            <button data-go="done" type="button">4. Validé</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDEAU MÉTIERS (pages dédiées par métier) -->
+<section class="strip">
+  <div class="container strip-in">
+    <span class="strip-lbl">Pages par métier :</span>
+    <a class="strip-tag" href="/electricien">Électricité</a><a class="strip-tag" href="/btp">BTP · Rénovation</a><a class="strip-tag" href="/architecte">Architecture</a><a class="strip-tag" href="/agence">Agences web</a><a class="strip-tag" href="/garage">Garages · SAV</a><a class="strip-tag" href="/event">Événementiel</a>
+  </div>
+</section>
+
+<!-- 3. AVANTAGES RÉELS (au-delà de l'argent : temps, calme, image, équipe, délais) -->
+<section class="section" id="avantages">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow-pill">Ce que vous y gagnez vraiment</span>
+      <h2>Bien plus que de l’argent : <span class="hl">votre temps, votre calme et votre image.</span></h2>
+      <p class="sec-lead">ExtraFlow ne sert pas qu’à facturer des suppléments. Il supprime ce qui épuise le plus un patron et ses équipes au quotidien.</p>
+    </div>
+
+    <!-- Avant / Avec ExtraFlow : une journée type -->
+    <div class="ba-grid">
+      <div class="ba-col ba-before">
+        <div class="ba-head"><span class="ba-dot red"></span><h3>Sans ExtraFlow · aujourd’hui</h3></div>
+        <div class="ba-item">
+          <div class="ba-time">14 h 15 · Sur place</div>
+          <p><b>« Oui oui, on vous rajoute ça. »</b><br>Pas le temps de sortir le PC. Vous dites oui à l’oral, sans fixer le prix ni le délai.</p>
+        </div>
+        <div class="ba-item">
+          <div class="ba-time">21 h 00 · Chez vous</div>
+          <p><b>Soirée gâchée devant l’ordinateur.</b><br>Il faut retrouver les notes, refaire un devis PDF et l’envoyer par mail — sinon c’est oublié.</p>
+        </div>
+        <div class="ba-item">
+          <div class="ba-time">Fin de chantier</div>
+          <p><b>Tension et boule au ventre.</b><br>« Vous ne m’aviez pas dit que c’était payant ni que ça rajouterait 2 jours ! » Vous faites une remise pour éviter le conflit.</p>
+        </div>
+      </div>
+
+      <div class="ba-col ba-after">
+        <div class="ba-head"><span class="ba-dot green"></span><h3>Avec ExtraFlow · dès demain</h3></div>
+        <div class="ba-item">
+          <div class="ba-time">14 h 15 · Sur place</div>
+          <p><b>Dicté en 8 secondes, réglé sur-le-champ.</b><br>Photo + prix + délai partent par SMS. Le client valide avec son doigt pendant que vous continuez.</p>
+        </div>
+        <div class="ba-item">
+          <div class="ba-time">21 h 00 · Chez vous</div>
+          <p><b>Rien à faire. Vous décrochez.</b><br>Tout est déjà signé, classé et prêt pour la facturation. Vos soirées et week-ends vous appartiennent.</p>
+        </div>
+        <div class="ba-item">
+          <div class="ba-time">Fin de chantier</div>
+          <p><b>Relation saine, zéro surprise.</b><br>Le client sait exactement ce qu’il a accepté. Il règle sans discuter et vous recommande autour de lui.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 grands bénéfices quotidiens -->
+    <div class="grid g3 ben-grid">
+      <article class="ben card">
+        <div class="ben-top">
+          <span class="ben-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          <span class="ben-tag">Temps libre</span>
+        </div>
+        <h3>Vos soirées retrouvées</h3>
+        <p>Fini de rattraper des devis complémentaires après 10 heures sur chantier. Chaque demande est bouclée en 20 secondes sur place, jamais reportée au week-end.</p>
+      </article>
+
+      <article class="ben card">
+        <div class="ben-top">
+          <span class="ben-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+          <span class="ben-tag">Sérénité</span>
+        </div>
+        <h3>Fini les discussions gênantes</h3>
+        <p>Vous annoncez la couleur avant, en toute transparence. Vous ne passez plus jamais pour celui qui « gonfle la facture » à la fin — le client apprécie la clarté.</p>
+      </article>
+
+      <article class="ben card">
+        <div class="ben-top">
+          <span class="ben-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="ben-tag">Management</span>
+        </div>
+        <h3>Vos équipes enfin à l’aise</h3>
+        <p>Vos chefs de chantier détestent parler d’argent ? Avec le <b>mode 2 temps</b>, ils dictent juste la demande. Le bureau valide le prix et le « Service facturation » envoie le SMS.</p>
+      </article>
+
+      <article class="ben card">
+        <div class="ben-top">
+          <span class="ben-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+          <span class="ben-tag">Crédibilité</span>
+        </div>
+        <h3>L’image d’un grand groupe</h3>
+        <p>SMS à votre nom, fiche propre à vos couleurs avec photo, certificat PDF horodaté. Vous inspirez immédiatement confiance et vous vous démarquez des bricoleurs sur WhatsApp.</p>
+      </article>
+
+      <article class="ben card">
+        <div class="ben-top">
+          <span class="ben-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg></span>
+          <span class="ben-tag">Planning</span>
+        </div>
+        <h3>Vos délais protégés</h3>
+        <p>Un client ajoute des travaux et vous reproche ensuite le retard ? Plus jamais : les +1 ou +2 jours de délai sont signés en même temps que le prix.</p>
+      </article>
+
+      <article class="ben card">
+        <div class="ben-top">
+          <span class="ben-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="ben-tag">Tranquillité</span>
+        </div>
+        <h3>Dormez sur vos deux oreilles</h3>
+        <p>Charge mentale en moins : plus besoin de tout garder en tête. Chaque accord est archivé, prouvé et signalé tant qu’il n’est pas reporté sur votre facture.</p>
+      </article>
+    </div>
+    <div class="mid-cta">
+      <a href="#tarifs" class="btn btn-primary btn-lg">Voir les tarifs &amp; démarrer →</a>
+      <button class="btn btn-ghost btn-lg" data-demo type="button">Ouvrir la démo complète</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. COMMENT ÇA MARCHE -->
+<section class="section alt" id="comment">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow-pill">Simple comme un vocal</span>
+      <h2>3 gestes. <span class="hl">Zéro formation.</span></h2>
+      <p class="sec-lead">Si votre équipe sait envoyer un message vocal, elle sait déjà utiliser ExtraFlow.</p>
+    </div>
+    <div class="grid g3 steps">
+      <div class="step card">
+        <div class="step-n">1</div>
+        <h3>Vous parlez</h3>
+        <p class="muted">« Ajout de 3 prises cuisine et 4 mètres de saignée, +1 jour de délai. » + une photo. L’IA rédige l’avenant et applique <b>vos</b> prix catalogue.</p>
+        <div class="step-foot"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg> 8 secondes</div>
+      </div>
+      <div class="step card">
+        <div class="step-n">2</div>
+        <h3>Le client valide par SMS</h3>
+        <p class="muted">Il ouvre le lien (aucune app, aucun compte), voit la photo, le prix et le délai, reçoit un code à 6 chiffres et signe au doigt.</p>
+        <div class="step-foot"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> 20 secondes</div>
+      </div>
+      <div class="step card">
+        <div class="step-n">3</div>
+        <h3>C’est classé et encaissé</h3>
+        <p class="muted">Acompte par carte, Apple Pay ou virement. Certificat PDF scellé, ligne transmise à votre logiciel de facturation habituel.</p>
+        <div class="step-foot"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Automatique</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SÉCURITÉ / ANTI-PIÈGES -->
+<section class="section dark" id="securite">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow-pill dark">Pensé pour le terrain réel</span>
+      <h2>Les 6 pièges du chantier. <span class="hl-light">Tous neutralisés.</span></h2>
+      <p class="sec-lead dark">Chaque détail juridique et pratique a été verrouillé pour que ça tienne vraiment sur le terrain — et en cas de litige.</p>
+    </div>
+    <div class="grid g3 traps">
+      <div class="trap"><div class="trap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>« Mes gars n’osent pas parler prix »</h3><p><b>Mode 2 temps.</b> Le chef de chantier dicte depuis un lien terrain sans mot de passe, sans prix. Le bureau valide le montant, le client reçoit le SMS du « Service facturation ».</p></div>
+      <div class="trap"><div class="trap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>« Le client ne répond pas »</h3><p><b>Relances SMS automatiques</b> à 2 h, 6 h et 18 h, puis expiration à 15 jours. Vous êtes prévenu dès qu’il ouvre, signe ou refuse.</p></div>
+      <div class="trap"><div class="trap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><h3>« La carte du client est refusée »</h3><p><b>Acompte intelligent.</b> Paiement total sous 1 500 €, acompte plafonné au-dessus pour passer sous les plafonds CB, et virement avec IBAN en alternative.</p></div>
+      <div class="trap"><div class="trap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>« Il conteste avoir signé »</h3><p><b>Code SMS à usage unique</b> envoyé sur son propre mobile, horodatage, IP, appareil et empreinte SHA-256. Toute modification après envoi bloque la signature.</p></div>
+      <div class="trap"><div class="trap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg></div><h3>« Il se rétracte ou conteste l’acompte »</h3><p><b>Art. L221-10 &amp; L221-25 intégrés.</b> Pour les particuliers à domicile hors urgence, l’acompte est <b>automatiquement bloqué 7 jours</b> (puis envoyé par SMS à J+7), et la demande d’exécution immédiate est tracée.</p></div>
+      <div class="trap"><div class="trap-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>« On a oublié de le facturer »</h3><p><b>Alerte « signé non facturé »</b> en rouge sur votre tableau de bord, export CSV comptable et webhook vers Pennylane, Obat, Zapier ou Make.</p></div>
+    </div>
+    <div class="trust-bar" aria-label="Engagements de conformité">
+      <span>✓ Conforme RGPD &amp; DPA art. 28</span>
+      <span>✓ 0 cookie pub · 0 traceur tiers</span>
+      <span>✓ eIDAS simple renforcée + SHA-256</span>
+      <span>✓ Protection art. L221-10 (J+7) &amp; L221-25</span>
+      <span>✓ Paiements directs Stripe Connect</span>
+      <span>✓ Transparent AI Act (art. 50)</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CALCULATEUR (preuve financière en appui) -->
+<section class="section" id="calcul">
+  <div class="container">
+    <div class="calc card">
+      <div class="calc-left">
+        <span class="eyebrow-pill">Et côté trésorerie</span>
+        <h2>En plus, il se paie <span class="hl">tout seul.</span></h2>
+        <p class="muted" style="margin-bottom:20px">En France (art. 1793 du Code civil), 2 à 5 % du CA disparaît en suppléments non écrits ou contestés. Estimez ce que vous sécurisez :</p>
+        <label class="field"><span>Votre chiffre d’affaires annuel : <b id="caOut">600 000 €</b></span>
+          <input type="range" id="ca" min="80000" max="5000000" step="20000" value="600000">
+        </label>
+        <label class="field"><span>Part du CA en extras non facturés ou contestés : <b id="pctOut">3 %</b></span>
+          <input type="range" id="pct" min="1" max="6" step="0.5" value="3">
+        </label>
+        <p class="tiny muted">Hypothèse prudente : 60 % de pertes récupérées. Abonnement Équipe : 149 € HT / mois.</p>
+      </div>
+      <div class="calc-right">
+        <div class="calc-kpi"><span>Perdu chaque année aujourd’hui</span><b id="lost" class="red">18 000 €</b></div>
+        <div class="calc-kpi"><span>Sécurisé avec ExtraFlow</span><b id="won" class="green">10 800 €</b></div>
+        <div class="calc-kpi"><span>Coût ExtraFlow / an</span><b id="cost">1 788 €</b></div>
+        <div class="calc-roi"><span>Retour estimé</span><b id="roi">× 6,0</b></div>
+        <button class="btn btn-primary btn-block btn-lg" data-demo type="button">Ouvrir la démo complète</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. COMPARATIF -->
+<section class="section alt" id="comparatif">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow-pill">Comparatif</span>
+      <h2>Pourquoi lâcher WhatsApp pour <span class="hl">ExtraFlow ?</span></h2>
+    </div>
+    <div class="card table-wrap compare">
+      <table class="table">
+        <thead><tr><th>Fonctionnalité</th><th class="us">ExtraFlow</th><th>WhatsApp / oral</th><th>Logiciel de devis</th><th>Signature élec.</th></tr></thead>
+        <tbody>
+          <tr><td>Bouclé sur le terrain en 20 s</td><td class="us">✓</td><td>✓</td><td class="no">✗</td><td class="no">✗</td></tr>
+          <tr><td>Dictée vocale + vos prix catalogue</td><td class="us">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+          <tr><td>Mode 2 temps (le salarié ne parle pas prix)</td><td class="us">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+          <tr><td>Client sans compte ni application</td><td class="us">✓</td><td>✓</td><td>~</td><td>✓</td></tr>
+          <tr><td>Preuve solide (OTP, horodatage, SHA-256)</td><td class="us">✓</td><td class="no">✗</td><td>~</td><td>✓</td></tr>
+          <tr><td>Clause anti-rétractation particuliers</td><td class="us">✓</td><td class="no">✗</td><td>~</td><td class="no">✗</td></tr>
+          <tr><td>Acompte payé à la signature</td><td class="us">✓</td><td class="no">✗</td><td>~</td><td class="no">✗</td></tr>
+          <tr><td>Utilisateurs terrain illimités</td><td class="us">✓</td><td>✓</td><td class="no">Payant / siège</td><td class="no">Payant / siège</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TARIFS -->
+<section class="section" id="tarifs">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow-pill">Tarifs</span>
+      <h2>Un prix simple. <span class="hl">Zéro risque.</span></h2>
+      <p class="sec-lead">Vos 5 premiers avenants signés sont offerts, sans carte bancaire et sans engagement.</p>
+      <div class="bill-toggle" id="billToggle" role="group" aria-label="Période de facturation">
+        <button type="button" data-cycle="monthly">Mensuel</button>
+        <button type="button" data-cycle="annual" class="on">Annuel <span class="save-tag">-20 %</span></button>
+      </div>
+    </div>
+    <div class="grid g3 prices">
+      <div class="price card">
+        <h3>Solo</h3><p class="muted small">Artisan ou indépendant</p>
+        <div class="amount"><span data-price data-m="79" data-a="63">63</span> €<small> HT / mois</small></div>
+        <p class="price-note" data-note data-m="Facturé chaque mois · sans engagement" data-a="Facturé 756 € HT / an · économisez 192 €">Facturé 756 € HT / an · économisez 192 €</p>
+        <ul><li>2 utilisateurs</li><li>25 avenants / mois</li><li>Dictée vocale IA</li><li>OTP SMS + certificat de preuve</li><li>Protection L221-10 (J+7) &amp; L221-25</li><li>Acompte carte &amp; virement</li></ul>
+        <a href="/app#signup" class="btn btn-ghost btn-block" data-plan-link>Commencer gratuitement</a>
+      </div>
+      <div class="price card popular">
+        <span class="pop-tag">Le plus choisi</span>
+        <h3>Équipe</h3><p class="muted small">PME de 3 à 30 personnes</p>
+        <div class="amount"><span data-price data-m="149" data-a="119">119</span> €<small> HT / mois</small></div>
+        <p class="price-note" data-note data-m="Rentabilisé dès 1 extra signé par mois" data-a="Facturé 1 428 € HT / an · économisez 360 €">Facturé 1 428 € HT / an · économisez 360 €</p>
+        <ul><li><b>Équipe terrain illimitée</b></li><li>Avenants illimités</li><li>Mode 2 temps (validation bureau)</li><li>Relances SMS automatiques</li><li>Webhook &amp; export comptable</li><li>Vos couleurs &amp; expéditeur SMS</li></ul>
+        <a href="/app#signup" class="btn btn-primary btn-block" data-plan-link>Commencer gratuitement</a>
+      </div>
+      <div class="price card">
+        <h3>Entreprise</h3><p class="muted small">Multi-équipes, multi-agences</p>
+        <div class="amount"><span data-price data-m="299" data-a="239">239</span> €<small> HT / mois</small></div>
+        <p class="price-note" data-note data-m="Facturé chaque mois · sans engagement" data-a="Facturé 2 868 € HT / an · économisez 720 €">Facturé 2 868 € HT / an · économisez 720 €</p>
+        <ul><li>Tout Équipe</li><li>Plusieurs entités</li><li>Tableau de bord direction</li><li>Archivage probatoire 10 ans</li><li>Accompagnement dédié</li></ul>
+        <a href="/app#signup" class="btn btn-ghost btn-block" data-plan-link>Nous contacter</a>
+      </div>
+    </div>
+    <p class="center small" style="margin-top:22px;font-weight:600;color:#065f46">✓ 5 avenants signés offerts · ✓ Sans carte bancaire · ✓ Annulation en 1 clic · ✓ Export RGPD à tout moment</p>
+    <p class="center tiny muted" style="margin-top:6px">Paiements par carte : frais de service de 1,2 % HT sur les montants encaissés via Stripe Connect (hors frais Stripe). Virement bancaire : 0 €.</p>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="section alt" id="faq">
+  <div class="container narrow">
+    <div class="sec-head"><span class="eyebrow-pill">Questions fréquentes</span><h2>Les réponses directes.</h2></div>
+    <details class="faq"><summary>Est-ce que ça remplace mon logiciel de devis ou de facturation ?</summary><p>Non. ExtraFlow se place juste devant : il capture, fait signer et encaisse les suppléments, puis envoie les lignes signées à votre outil actuel (export CSV ou webhook). Rien à migrer.</p></details>
+    <details class="faq"><summary>Mon client doit-il installer quelque chose ?</summary><p>Non. Il reçoit un SMS avec un lien sécurisé. Il consulte, reçoit un code à 6 chiffres sur son propre téléphone et signe au doigt. Aucun compte, aucun mot de passe.</p></details>
+    <details class="faq"><summary>Est-ce que le micro fonctionne sur tous les téléphones et ordinateurs ?</summary><p>Oui. ExtraFlow utilise une transcription vocale dédiée compatible Chrome, Edge, Safari, Firefox et Brave (mobile et ordinateur), avec saisie texte et exemples en 1 clic si vous êtes dans un endroit bruyant ou sans micro.</p></details>
+    <details class="faq"><summary>Et si mon chef de chantier n’est pas à l’aise avec la technologie ou les prix ?</summary><p>Il reçoit un lien à garder en favori : un gros bouton micro, il parle, il prend une photo, c’est envoyé au bureau. Il n’a pas besoin de connaître les prix ni d’en parler au client.</p></details>
+    <details class="faq"><summary>Quelle est la valeur juridique de la signature ?</summary><p>Chaque signature est rattachée à un code SMS à usage unique envoyé au numéro du client, horodatée, associée à l’adresse IP et à l’appareil, et scellée par une empreinte SHA-256 du document. Un certificat PDF reprend l’ensemble du journal.</p></details>
+    <details class="faq"><summary>Comment fonctionne l’acompte ?</summary><p>Vous choisissez le seuil et le pourcentage. Par défaut : paiement intégral sous 1 500 € TTC, acompte de 30 % au-dessus (plafonné pour éviter les refus CB). Le client peut aussi payer par virement avec votre IBAN et une référence unique.</p></details>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final">
+  <div class="container final-in">
+    <h2>Retrouvez vos soirées.<br>Le prochain extra sera <span class="hl">signé en 20 s.</span></h2>
+    <p>5 avenants signés offerts, sans carte bancaire. Mis en route en 2 minutes.</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn btn-primary btn-lg" data-demo type="button">▶&nbsp; Ouvrir la démo complète</button>
+      <a href="/app#signup" class="btn btn-dark btn-lg">Créer mon compte gratuit</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="container row between">
+    <a href="/" class="logo"><span class="logo-mark">✓</span>ExtraFlow</a>
+    <div class="row small muted"><a href="/mentions">Mentions légales</a><a href="/mentions#cgv">CGV</a><a href="/mentions#confidentialite">Confidentialité &amp; DPA</a><a href="/app">Espace pro</a><span>© 2026 ExtraFlow</span></div>
+  </div>
+</footer>
+
+<div class="mob-bar hidden" id="mobBar">
+  <span><b>5 avenants offerts</b><small>Sans carte bancaire</small></span>
+  <a href="#demo-live" class="btn btn-primary btn-sm">Tester en direct</a>
+</div>
+
+<script type="module" src="/js/landing.js?v=7"></script>
+</body>
+</html>

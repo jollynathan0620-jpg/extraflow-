@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificat de preuve de signature</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=7">
+<style>
+  body { background: #e5e7eb; }
+  .sheet { width: min(840px, 100% - 24px); margin: 24px auto; background: #fff; border-radius: 6px; box-shadow: var(--shadow); padding: 44px 48px; }
+  .c-head { display: flex; justify-content: space-between; gap: 20px; border-bottom: 3px solid var(--ink); padding-bottom: 18px; margin-bottom: 22px; }
+  .c-head h1 { font-size: 1.45rem; margin: 0; }
+  .seal { border: 2px solid var(--brand); color: var(--brand-700); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: .8rem; text-align: center; height: fit-content; }
+  .seal.bad { border-color: var(--red); color: var(--red); }
+  h2.sec { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 26px 0 10px; }
+  .kv { display: grid; grid-template-columns: 200px 1fr; gap: 6px 16px; font-size: .9rem; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 500; }
+  .sig { border: 1px solid var(--line); border-radius: 10px; max-width: 360px; background: #fff; }
+  .actions { width: min(840px, 100% - 24px); margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; }
+  @media (max-width: 640px) { .sheet { padding: 24px 18px; } .kv { grid-template-columns: 1fr; } .kv dt { margin-top: 6px; } }
+  @media print { body { background: #fff; } .actions { display: none; } .sheet { box-shadow: none; margin: 0; width: 100%; padding: 0; } }
+</style>
+</head>
+<body>
+<div class="actions"><button class="btn btn-dark" id="print">⬇ Télécharger en PDF / Imprimer</button></div>
+<div class="sheet" id="app"><div class="center" style="padding:60px"><span class="spinner dark"></span></div></div>
+<script type="module" src="/js/cert.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Blueprint Render.com — hébergement UE (Francfort), plan gratuit pour démarrer
+# Astuce : sur le plan gratuit, le service s'endort après 15 min sans visite et le disque local
+# est réinitialisé au redémarrage. Pour la production avec vrais clients, ajoutez un Persistent Disk
+# monté sur /app/data (ou passez sur un VPS UE).
+services:
+  - type: web
+    name: extraflow
+    runtime: docker
+    region: frankfurt
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: BASE_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
