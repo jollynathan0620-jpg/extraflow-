@@ -5,7 +5,7 @@ import path from 'node:path';
 const ROOT = path.join(import.meta.dirname, '..');
 const PUB = path.join(ROOT, 'public');
 const OUT = path.join(ROOT, 'dist-surge');
-const MOCK_TAG = '<script src="/js/surge-mock.js?v=7"></script>';
+const MOCK_TAG = '<script src="/js/surge-mock.js?v=8"></script>';
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(PUB, OUT, { recursive: true });
@@ -38,7 +38,7 @@ const views = {
   t: extract('terrain.html'),
   s: extract('sign.html'),
   c: extract('cert.html'),
-  app: { ...extract('app.html'), css: '/app.css?v=7' },
+  app: { ...extract('app.html'), css: '/app.css?v=8' },
 };
 
 const router200 = `<!doctype html>
@@ -51,7 +51,7 @@ const router200 = `<!doctype html>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css?v=7">
+<link rel="stylesheet" href="/styles.css?v=8">
 ${MOCK_TAG}
 <script>
 window.__EF_VIEWS = ${JSON.stringify(views).replace(/<\//g, '<\\/')};

@@ -1,4 +1,4 @@
-import { $, esc, euros, api } from './common.js?v=7';
+import { $, esc, euros, api } from './common.js?v=8';
 
 const TOKEN = location.pathname.split('/').pop();
 $('#print').addEventListener('click', () => print());

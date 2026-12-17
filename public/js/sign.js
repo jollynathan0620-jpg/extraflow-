@@ -1,4 +1,4 @@
-import { $, $$, esc, euros, fmtDate, api, toast, busy, ico, signaturePad, openQuotePreview, vatLegalNote } from './common.js?v=7';
+import { $, $$, esc, euros, fmtDate, api, toast, busy, ico, signaturePad, openQuotePreview, vatLegalNote } from './common.js?v=8';
 
 const TOKEN = location.pathname.split('/').pop();
 const app = $('#app');

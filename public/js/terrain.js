@@ -1,4 +1,4 @@
-import { $, $$, esc, euros, api, toast, busy, compressImage, createDictation, waveHtml, fmtSec, updateWave, linesEditor, badge, ico } from './common.js?v=7';
+import { $, $$, esc, euros, api, toast, busy, compressImage, createDictation, waveHtml, fmtSec, updateWave, linesEditor, badge, ico, canPickContact, pickPhoneContact } from './common.js?v=8';
 
 const TOKEN = location.pathname.split('/').pop();
 const fapi = (p, o = {}) => api(p, { ...o, headers: { 'X-Field-Token': TOKEN } });
@@ -22,11 +22,12 @@ function render() {
       <label class="field"><span>1. Chez quel client ?</span>
         <select class="input big-input" id="client"><option value="">— Choisir —</option>${ME.clients.map((c) => `<option value="${c.id}">${esc(c.name)}${c.project ? ' · ' + esc(c.project.slice(0, 30)) : ''}</option>`).join('')}<option value="new">＋ Nouveau client…</option></select>
       </label>
-      <div id="nc" class="hidden stack" style="margin-top:12px">
+      <div id="nc" class="${ME.clients.length ? 'hidden' : ''} stack" style="margin-top:12px">
+        ${canPickContact ? `<button class="btn btn-ghost btn-block" id="tPickContact" type="button">${ico('users')} Importer depuis mes contacts</button>` : ''}
         <input class="input" id="ncName" placeholder="Nom du client">
         <input class="input" id="ncPhone" type="tel" placeholder="Mobile du client (06…)">
         <select class="input" id="ncKind"><option value="b2c">Particulier</option><option value="b2b">Professionnel</option></select>
-        <button class="btn btn-dark btn-block" id="ncSave" type="button">Ajouter ce client</button>
+        <button class="btn btn-dark btn-block" id="ncSave" type="button">Ajouter (ou auto à l’envoi)</button>
       </div>
     </div>
 
@@ -59,6 +60,13 @@ function render() {
     ${ME.recent.length ? `<div class="t-card recent" style="margin-top:18px"><b>Mes derniers extras</b>${ME.recent.map((r) => `<div><span>${esc(r.title)}</span>${badge(r.status)}</div>`).join('')}</div>` : ''}`;
 
   $('#client').addEventListener('change', (e) => $('#nc').classList.toggle('hidden', e.target.value !== 'new'));
+  $('#tPickContact')?.addEventListener('click', async () => {
+    const ct = await pickPhoneContact();
+    if (!ct) return;
+    if (ct.name) $('#ncName').value = ct.name;
+    if (ct.phone) $('#ncPhone').value = ct.phone;
+    toast('Contact importé ✓', 'ok');
+  });
   $('#ncSave').addEventListener('click', (e) => busy(e.currentTarget, async () => {
     try {
       const c = await fapi('/api/field/clients', { method: 'POST', body: { name: $('#ncName').value, phone: $('#ncPhone').value, kind: $('#ncKind').value } });
@@ -132,11 +140,15 @@ function render() {
   }
 
   $('#submit').addEventListener('click', (e) => busy(e.currentTarget, async () => {
-    const clientId = $('#client').value;
+    let clientId = $('#client').value;
     const text = $('#dict').value.trim();
-    if (!clientId || clientId === 'new') return toast('Choisissez le client', 'err');
     if (!text) return toast('Dictez ou écrivez la demande', 'err');
     try {
+      if (!clientId || clientId === 'new') {
+        if (!$('#ncName').value.trim()) return toast('Choisissez ou saisissez le client', 'err');
+        const c = await fapi('/api/field/clients', { method: 'POST', body: { name: $('#ncName').value, phone: $('#ncPhone').value, kind: $('#ncKind').value } });
+        ME.clients.unshift(c); clientId = String(c.id);
+      }
       let parsed = await fapi('/api/field/ai/parse', { method: 'POST', body: { text } });
       let lines = parsed.lines;
       if (direct && editor) {

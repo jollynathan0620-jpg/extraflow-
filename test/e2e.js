@@ -344,10 +344,14 @@ await t('Catalogue : import en masse et détection d’ambiguïté intelligente'
   assert.equal(dictP.body.lines[0].candidates, undefined);
   assert.equal(dictP.body.lines[0].unit_price, 1400);
 
-  // Produit absent partageant juste le mot générique "LED" -> pas de faux positif
+  // Produit absent partageant juste un modificateur ("LED" ou "mur") -> pas de faux positif
   const miss = await call('POST', '/api/ai/parse', { text: '1 ruban LED' });
   assert.equal(miss.body.lines[0].candidates, undefined);
   assert.equal(miss.body.lines[0].unit_price, 0);
+  const demoMiss = await call('POST', '/api/demo/parse', { text: 'Montage mur parpaing 6 m2 et 3 ampoules LED', sector: 'btp', doc_type: 'devis' });
+  assert.equal(demoMiss.body.vat_rate, 10);
+  assert.equal(demoMiss.body.lines[0].unit_price, 0);
+  assert.equal(demoMiss.body.lines[1].unit_price, 0);
 });
 
 console.log(`\n${passed} tests réussis ✓\n`);

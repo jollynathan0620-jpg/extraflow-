@@ -1,4 +1,4 @@
-import { $, $$, esc, euros, eurosRound, fmtDate, api, toast, badge, busy, compressImage, createDictation, waveHtml, fmtSec, updateWave, linesEditor, totalsOf, ico, openQuotePreview, vatLegalNote, formatSiretInput, parseCatalogText, downloadCatalogTemplate, openChoiceModal } from './common.js?v=7';
+import { $, $$, esc, euros, eurosRound, fmtDate, api, toast, badge, busy, compressImage, createDictation, waveHtml, fmtSec, updateWave, linesEditor, totalsOf, ico, openQuotePreview, vatLegalNote, formatSiretInput, parseCatalogText, downloadCatalogTemplate, openChoiceModal, canPickContact, pickPhoneContact, extractDictatedClient } from './common.js?v=8';
 
 const root = $('#root');
 let ME = null;
@@ -413,14 +413,37 @@ async function viewEditor(page, editId = null) {
         </div>
       </div>
       ${existing ? `<p style="margin:0"><b>${esc(existing.client?.name)}</b> <span class="muted small">· ${esc(existing.client?.project || '')}</span></p>` : `
+      ${clients.length ? `
+      ${clients.length > 6 ? '<input class="input" id="clientFilter" placeholder="Rechercher un client par nom…" style="margin-bottom:8px;padding:8px 12px;font-size:.88rem">' : ''}
       <div class="row">
-        <select class="input" id="client" style="flex:1;min-width:220px">
+        <select class="input" id="client" style="flex:1;min-width:200px">
           <option value="">— Choisir un client —</option>
           ${clients.map((c) => `<option value="${c.id}">${esc(c.name)}${c.project ? ' · ' + esc(c.project) : ''}</option>`).join('')}
         </select>
-        <button class="btn btn-ghost" id="newClientBtn" type="button">＋ Nouveau client</button>
-      </div>
-      <div id="newClient" class="hidden" style="margin-top:14px">${clientFormHtml()}<button class="btn btn-dark btn-sm" id="saveClient" type="button" style="margin-top:10px">Ajouter ce client</button></div>`}
+        <button class="btn btn-ghost" id="newClientBtn" type="button">＋ Nouveau</button>
+      </div>` : '<select id="client" class="hidden"><option value=""></option></select>'}
+      <div id="newClient" class="${clients.length ? 'hidden' : ''}" style="${clients.length ? 'margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)' : ''}">
+        <div class="express-client">
+          <input class="input" name="name" placeholder="Nom du client (ex : Mme Martin)" autocomplete="off">
+          <input class="input" name="phone" type="tel" placeholder="Mobile SMS (06 12 34 56 78)" autocomplete="off">
+          <select class="input" name="kind" style="width:auto"><option value="b2c">Particulier</option><option value="b2b">Pro</option></select>
+        </div>
+        <div id="moreClient" class="grid g3 hidden" style="margin-top:8px">
+          <input class="input" name="project" placeholder="Chantier / adresse (facultatif)">
+          <input class="input" name="email" type="email" placeholder="Email (facultatif)">
+          <input class="input" name="base_quote_ref" placeholder="Réf. devis initial (facultatif)">
+        </div>
+        <div class="row between" style="margin-top:8px;gap:8px">
+          <div class="row" style="gap:10px">
+            <button type="button" class="link-btn tiny" id="moreClientBtn">＋ Chantier / email</button>
+            ${canPickContact ? `<button type="button" class="btn btn-ghost btn-sm" id="pickContact">${ico('users')} Depuis mes contacts</button>` : ''}
+          </div>
+          <div class="row" style="gap:8px">
+            <span class="tiny muted">Enregistré auto à l’envoi</span>
+            <button class="btn btn-dark btn-sm" id="saveClient" type="button">OK</button>
+          </div>
+        </div>
+      </div>`}
     </div>
 
     <div class="card">
@@ -548,8 +571,13 @@ async function viewEditor(page, editId = null) {
   const selectedIsB2c = () => {
     if (existing) return existing.client?.kind !== 'b2b';
     const cid = $('#client')?.value;
-    const found = clients.find((c) => String(c.id) === String(cid));
-    return found ? found.kind !== 'b2b' : true;
+    if (cid) {
+      const found = clients.find((c) => String(c.id) === String(cid));
+      return found ? found.kind !== 'b2b' : true;
+    }
+    const nc = $('#newClient');
+    if (nc && !nc.classList.contains('hidden')) return $('[name=kind]', nc)?.value !== 'b2b';
+    return true;
   };
   const syncPhotoUi = () => {
     $('#photoLabel').classList.toggle('hidden', !!photo);
@@ -608,7 +636,9 @@ async function viewEditor(page, editId = null) {
   });
   $('#previewPdf').addEventListener('click', () => {
     const cid = $('#client')?.value;
-    const cl = existing?.client || clients.find((c) => String(c.id) === String(cid)) || { name: 'Client', kind: selectedIsB2c() ? 'b2c' : 'b2b' };
+    const nc = $('#newClient');
+    const typed = (!cid && nc && !nc.classList.contains('hidden')) ? readClientForm(nc) : null;
+    const cl = existing?.client || clients.find((c) => String(c.id) === String(cid)) || { name: typed?.name || 'Client', phone: typed?.phone || '', email: typed?.email || '', project: typed?.project || '', base_quote_ref: typed?.base_quote_ref || '', kind: selectedIsB2c() ? 'b2c' : 'b2b' };
     openQuotePreview({
       doc_type: docType, number: existing?.number || (docType === 'devis' ? 'DEV-APERÇU' : 'AV-APERÇU'),
       title: $('#title').value, description: $('#desc').value, lines: editor.lines,
@@ -677,7 +707,30 @@ async function viewEditor(page, editId = null) {
   }));
   $('#parse').addEventListener('click', (e) => busy(e.currentTarget, async () => {
     try {
-      const r = await api('/api/ai/parse', { method: 'POST', body: { text: $('#dict').value, doc_type: docType, vat_rate: vatTouched ? Number($('#vat').value) : (ME.company.vat_exempt ? 0 : undefined), client_kind: selectedIsB2c() ? 'b2c' : 'b2b' } });
+      let textToParse = $('#dict').value;
+      if (!existing && !$('#client').value && !$('#newClient [name=name]')?.value.trim()) {
+        const dc = extractDictatedClient(textToParse);
+        if (dc.name || dc.phone) {
+          const digits = dc.phone.replace(/\D/g, '').slice(-9);
+          const normN = dc.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(m\.|mme|mlle)\s+/, '');
+          const match = clients.find((c) => (digits.length === 9 && c.phone.replace(/\D/g, '').endsWith(digits))
+            || (normN.length >= 3 && c.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(normN)));
+          if (match) {
+            $('#client').value = match.id;
+            $('#newClient').classList.add('hidden');
+            toast(`Client reconnu : ${match.name}`, 'ok');
+          } else {
+            $('#newClient').classList.remove('hidden');
+            if (dc.name) $('#newClient [name=name]').value = dc.name;
+            if (dc.phone) $('#newClient [name=phone]').value = dc.phone;
+            $('#newClient [name=kind]').value = dc.kind;
+            toast(`Client pré-rempli : ${dc.name || dc.phone}`, 'ok');
+          }
+          if (!vatTouched && !ME.company.vat_exempt) $('#vat').value = (btpSector && selectedIsB2c()) ? '10' : '20';
+          if (dc.rest.length >= 3) textToParse = dc.rest;
+        }
+      }
+      const r = await api('/api/ai/parse', { method: 'POST', body: { text: textToParse, doc_type: docType, vat_rate: vatTouched ? Number($('#vat').value) : (ME.company.vat_exempt ? 0 : undefined), client_kind: selectedIsB2c() ? 'b2c' : 'b2b' } });
       aiAssisted = true;
       $('#title').value = r.title; $('#desc').value = r.description; $('#delay').value = r.delay_days;
       if (!vatTouched && r.vat_rate != null) $('#vat').value = String(ME.company.vat_exempt ? 0 : r.vat_rate);
@@ -699,31 +752,74 @@ async function viewEditor(page, editId = null) {
   });
   $('#photoRm').addEventListener('click', () => { photo = ''; $('#photo').value = ''; syncPhotoUi(); });
 
-  // Nouveau client
+  // Client express (2 champs + création auto à l'envoi)
+  const ensureClientId = async () => {
+    if (existing) return existing.client_id;
+    const cid = $('#client').value;
+    if (cid) return cid;
+    const nc = $('#newClient');
+    const data = readClientForm(nc);
+    if (!data.name?.trim() && !data.phone?.trim()) {
+      nc.classList.remove('hidden');
+      $('[name=name]', nc).focus();
+      $('[name=name]', nc).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('Indiquez juste le nom et le mobile du client (2 champs)', 'err');
+      return null;
+    }
+    const c = await api('/api/clients', { method: 'POST', body: data });
+    clients.push(c);
+    const o = document.createElement('option'); o.value = c.id; o.textContent = c.name + (c.project ? ' · ' + c.project : '');
+    $('#client').appendChild(o); $('#client').value = c.id;
+    if (clients.length === 1) $('#client').classList.remove('hidden');
+    $$('input', nc).forEach((i) => { i.value = ''; });
+    nc.classList.add('hidden');
+    return c.id;
+  };
   if (!existing) {
-    $('#newClientBtn').addEventListener('click', () => $('#newClient').classList.toggle('hidden'));
-    $('#saveClient').addEventListener('click', (e) => busy(e.currentTarget, async () => {
-      try {
-        const c = await api('/api/clients', { method: 'POST', body: readClientForm($('#newClient')) });
-        clients.push(c);
-        const o = document.createElement('option'); o.value = c.id; o.textContent = c.name; $('#client').appendChild(o); $('#client').value = c.id;
-        $('#newClient').classList.add('hidden'); refresh(); toast('Client ajouté', 'ok');
-      } catch (err) { toast(err.message, 'err'); }
+    $('#clientFilter')?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      [...$('#client').options].forEach((o, i) => { if (i > 0) o.hidden = !!q && !o.textContent.toLowerCase().includes(q); });
+    });
+    $('#client')?.addEventListener('change', () => { if ($('#client').value) $('#newClient').classList.add('hidden'); });
+    $('#newClientBtn')?.addEventListener('click', () => {
+      const nc = $('#newClient');
+      const show = nc.classList.toggle('hidden');
+      if (!show) { $('#client').value = ''; $('[name=name]', nc).focus(); }
+      refresh();
+    });
+    $('#moreClientBtn')?.addEventListener('click', (e) => {
+      const hidden = $('#moreClient').classList.toggle('hidden');
+      e.currentTarget.textContent = hidden ? '＋ Chantier / email' : '− Masquer options';
+    });
+    $('#pickContact')?.addEventListener('click', async () => {
+      const ct = await pickPhoneContact();
+      if (!ct) return;
+      const nc = $('#newClient');
+      if (ct.name) $('[name=name]', nc).value = ct.name;
+      if (ct.phone) $('[name=phone]', nc).value = ct.phone;
+      if (ct.email) { $('[name=email]', nc).value = ct.email; $('#moreClient').classList.remove('hidden'); }
+      toast('Contact importé ✓', 'ok');
+    });
+    $('#newClient [name=kind]')?.addEventListener('change', () => {
+      if (!vatTouched && !ME.company.vat_exempt) $('#vat').value = (btpSector && selectedIsB2c()) ? '10' : '20';
+      refresh();
+    });
+    $('#saveClient')?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      try { if (await ensureClientId()) { refresh(); toast('Client ajouté ✓', 'ok'); } }
+      catch (err) { toast(err.message, 'err'); }
     }));
   }
 
   const submit = (send) => async (e) => busy(e.currentTarget, async () => {
-    if (!existing && !$('#client').value) {
-      $('#client').focus(); $('#client').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return toast('Choisissez d’abord un client', 'err');
-    }
     const body = { doc_type: docType, title: $('#title').value, description: $('#desc').value, transcript: $('#dict').value, lines: editor.lines, vat_rate: Number($('#vat').value), delay_days: Number($('#delay').value), photo, contract_mode: $('#cmode').value, ai_assisted: aiAssisted, send };
     if (send && (!editor.lines.length || editor.lines.some((l) => !l.unit_price))) {
       revealStep3({ openDetails: true, focusMissing: true });
       return toast('Fixez le prix de chaque ligne avant d’envoyer', 'err');
     }
     try {
-      const a = existing ? await api(`/api/avenants/${existing.id}`, { method: 'PUT', body }) : await api('/api/avenants', { method: 'POST', body: { ...body, client_id: $('#client').value } });
+      const clientId = await ensureClientId();
+      if (!existing && !clientId) return;
+      const a = existing ? await api(`/api/avenants/${existing.id}`, { method: 'PUT', body }) : await api('/api/avenants', { method: 'POST', body: { ...body, client_id: clientId } });
       ME = await api('/api/me'); syncSideUsage();
       toast(send ? '📤 Envoyé ! Le client a reçu le SMS.' : 'Enregistré', 'ok');
       location.hash = `#/avenant/${a.id}`;

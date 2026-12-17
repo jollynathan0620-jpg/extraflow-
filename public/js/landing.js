@@ -1,4 +1,4 @@
-import { $, $$, esc, euros, api, toast, busy, ico, createDictation, waveHtml, fmtSec, updateWave, signaturePad, totalsOf, openQuotePreview } from './common.js?v=7';
+import { $, $$, esc, euros, api, toast, busy, ico, createDictation, waveHtml, fmtSec, updateWave, signaturePad, totalsOf, openQuotePreview } from './common.js?v=8';
 
 // Ouvrir le vrai espace pro démo (1 clic)
 $$('[data-demo]').forEach((b) => b.addEventListener('click', () => busy(b, async () => {

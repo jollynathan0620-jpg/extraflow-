@@ -780,3 +780,38 @@ export function openChoiceModal(lines) {
     draw();
   });
 }
+
+export const canPickContact = Boolean(typeof navigator !== 'undefined' && navigator.contacts && window.ContactsManager);
+export async function pickPhoneContact() {
+  if (!canPickContact) return null;
+  try {
+    const props = (await navigator.contacts.getProperties?.().catch(() => null)) || ['name', 'tel', 'email'];
+    const want = ['name', 'tel', 'email'].filter((p) => props.includes(p));
+    const res = await navigator.contacts.select(want.length ? want : ['name', 'tel'], { multiple: false });
+    const c = res?.[0];
+    if (!c) return null;
+    return { name: String(c.name?.[0] || '').trim(), phone: String(c.tel?.[0] || '').trim(), email: String(c.email?.[0] || '').trim() };
+  } catch { return null; }
+}
+
+// Extrait "Pour M. Durand, 06 12 34 56 78, ..." d'une dictée sans toucher aux prestations
+export function extractDictatedClient(raw) {
+  let rest = String(raw || '').trim();
+  let phone = ''; let name = ''; let kind = 'b2c';
+  const phoneRe = /(?:\+33|0033|0)\s*[1-9](?:[\s.-]*\d{2}){4}/;
+  const pm = rest.match(phoneRe);
+  if (pm) { phone = pm[0].trim(); rest = (rest.slice(0, pm.index) + ' ' + rest.slice(pm.index + pm[0].length)).replace(/\s{2,}/g, ' ').trim(); }
+  const civRe = /(?:^|[,;\n]\s*)(?:pour\s+|chez\s+|client\s+)(m\.?|mr\.?|mme|mlle|monsieur|madame|mademoiselle|soci[eé]t[eé]|entreprise|sarl|sasu|sas|eurl|atelier|maison|garage|restaurant|h[oô]tel)\s+([a-zàâçéèêëîïôûùüÿœ'-]+(?:\s+(?!(?:ajout|ajouter|rajout|pose|poser|remplacement|montage|peinture|refaire|faire|devis|avenant|plus|et|au|t[eé]l)\b)[a-zàâçéèêëîïôûùüÿœ'-]+){0,2})\s*(?:[,;:.–-]\s*|(?=(?:ajout|ajouter|rajout|pose|poser|remplacement|montage|peinture|refaire|faire|devis|avenant|plus|\d)\b)|$)/i;
+  const cm = rest.match(civRe);
+  if (cm) {
+    const prefix = cm[1].trim();
+    const who = cm[2].trim();
+    const cap = (s) => s.split(' ').map((w) => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+    const civMap = { m: 'M.', 'm.': 'M.', mr: 'M.', 'mr.': 'M.', monsieur: 'M.', mme: 'Mme', madame: 'Mme', mlle: 'Mlle', mademoiselle: 'Mlle' };
+    const cleanCiv = civMap[prefix.toLowerCase()] || cap(prefix);
+    name = `${cleanCiv} ${cap(who)}`.trim();
+    if (/^(soci[eé]t[eé]|entreprise|sarl|sasu|sas|eurl|atelier|garage|restaurant|h[oô]tel)$/i.test(prefix)) kind = 'b2b';
+    rest = (rest.slice(0, cm.index) + ' ' + rest.slice(cm.index + cm[0].length)).replace(/^\s*[,;:.–-]\s*/, '').replace(/\s{2,}/g, ' ').trim();
+  }
+  return { name, phone, kind, rest: rest.replace(/^\s*(?:au|num[eé]ro|t[eé]l[eé]phone|t[eé]l|portable)\s*[,;:.–-]?\s*/i, '').trim() };
+}

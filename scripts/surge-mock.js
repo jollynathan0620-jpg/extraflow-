@@ -134,11 +134,11 @@
     const df = new Map(); for (const it of indexed) for (const w of it.toks) df.set(w, (df.get(w) || 0) + 1);
     const scored = [];
     for (const it of indexed) {
-      let score = 0;
-      if (it.refNorm && it.refNorm.length >= 3 && segNorm.includes(it.refNorm)) score += 100;
-      for (const ph of it.phrases) if (segNorm.includes(ph)) score += 22;
-      for (const w of segToks) { if (!it.toks.has(w)) continue; const f = df.get(w) || 1; score += f === 1 ? (MOD_WORDS.has(w) ? 7 : 12) : (MOD_WORDS.has(w) ? 2 : 5); }
-      if (score >= 4) scored.push({ c: it.c, score });
+      let score = 0; let coreHits = 0;
+      if (it.refNorm && it.refNorm.length >= 3 && segNorm.includes(it.refNorm)) { score += 100; coreHits++; }
+      for (const ph of it.phrases) if (segNorm.includes(ph)) { score += 22; coreHits++; }
+      for (const w of segToks) { if (!it.toks.has(w)) continue; const f = df.get(w) || 1; const isMod = MOD_WORDS.has(w); if (!isMod) coreHits++; score += f === 1 ? (isMod ? 7 : 12) : (isMod ? 2 : 5); }
+      if (coreHits >= 1 && score >= 4) scored.push({ c: it.c, score });
     }
     if (!scored.length) return { item: null, candidates: [] };
     scored.sort((a, b) => b.score - a.score || (a.c.unit_price || 0) - (b.c.unit_price || 0));
